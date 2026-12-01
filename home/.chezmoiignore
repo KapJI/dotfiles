@@ -81,6 +81,13 @@ Library
 .omp/agent/extensions/agent-workflow-omp-input-state.ts
 {{ end }}
 
+{{ if or (ne .chezmoi.os "linux") (not (lookPath "omp")) (not (stat (joinPath .chezmoi.homeDir ".local/share/agent-board/current/src/agent_board/integrations/omp-activity.ts"))) }}
+# Agent Board's omp activity extension (shows subagents and background tasks on
+# its Dashboard). Linux omp only, and only where an agent-board release is
+# deployed: `current` is the deploy's own link, repointed at each release.
+.omp/agent/extensions/agent-board-omp-activity.ts
+{{ end }}
+
 {{ if or (not (lookPath "claude")) (eq .osid "windows") }}
 # ~/.claude/settings.json is Claude Code's own state; a modify_ script asserts
 # only statusLine in it and passes the rest through (see dot_claude/). Skipped
