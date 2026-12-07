@@ -74,8 +74,8 @@ if [[ ! -e $zsh_plugins || $zsh_plugins_txt -nt $zsh_plugins ]]; then
         # full rebuild against the new fpath. (N) glob qualifier =
         # expand to nothing if no match, instead of zsh's default error.
         # -r because the glob also matches "$ZSH_COMPDUMP.lock", a
-        # *directory* that use-omz (and our patched zephyr) create around
-        # their recompile: plain rm -f errors on it, and a lock left behind
+        # *directory* that use-omz creates around its recompile: plain
+        # rm -f errors on it, and a lock left behind
         # by a shell killed mid-recompile would otherwise block every future
         # recompile silently. Wiping the dump is exactly when to clear it.
         rm -rf -- "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/"zcompdump*(N)
