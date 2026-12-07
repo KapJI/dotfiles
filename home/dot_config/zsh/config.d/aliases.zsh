@@ -171,6 +171,10 @@ bump-locks() {
         rc=1
         print -u2 "bump-locks: WARNING: chezmoi re-add failed"
     }
+    # re-add leaves chezmoi's record of its last write at the old content, so the
+    # next apply would ask "has changed since chezmoi last wrote it?". Rewriting
+    # the now-identical files records them.
+    (( rc )) || chezmoi apply --force ~/.config/nix-profile/flake.lock $f
     if (( rc )); then
         print -u2 "bump-locks: FINISHED WITH ERRORS — some pins were left unchanged (see warnings above)."
         print -u2 "Nothing was committed. Review carefully: chezmoi cd && git diff"
