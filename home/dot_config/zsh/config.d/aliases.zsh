@@ -164,6 +164,9 @@ bump-locks() {
         rc=1
     fi
     print "==> chezmoi re-add"
+    # A shell left at umask 077 writes these as 600, and re-add would then rename
+    # their sources to private_*, which the commit below would miss.
+    chmod 644 ~/.config/nix-profile/flake.lock $f
     chezmoi re-add ~/.config/nix-profile/flake.lock $f || {
         rc=1
         print -u2 "bump-locks: WARNING: chezmoi re-add failed"
