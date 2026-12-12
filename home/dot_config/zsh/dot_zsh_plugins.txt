@@ -35,14 +35,14 @@
 
 # path: the theme file directly — a bare entry makes antidote also source
 # powerlevel9k.zsh-theme (a compat shim that just re-sources this file).
-romkatv/powerlevel10k path:powerlevel10k.zsh-theme pin:610ca4e33874c424acf85b3a533b0a63ba92dfdb
+romkatv/powerlevel10k path:powerlevel10k.zsh-theme pin:00919c410b0b831044202028b0d77caa1a3a2f5a
 
-zsh-users/zsh-completions path:src kind:fpath pin:b5956035a7307e7e0a87a2f2937ad9c715cca72e
+zsh-users/zsh-completions path:src kind:fpath pin:cd09686037aaaaf5fa13f820d69461f98fa7b6fe
 MichaelAquilina/zsh-you-should-use pin:5f3d129864ee4505043d88c3486224f1d75b692e
 
 # Queues compdef calls; the real compinit runs at the first prompt
 # (post_zshrc), after antidote.zsh's run_compinit patch has landed.
-mattmc3/zephyr path:plugins/completion pin:b1e958ef639bd91e6918ff3922ce97bf15f6380b
+mattmc3/zephyr path:plugins/completion pin:ab39a387fdedd6b5ce07f16b50bf62e22e4cdda1
 
 # Hooks _main_complete (autoloaded from fpath at source time), so it
 # tolerates the deferred compinit — see the header note.
@@ -52,11 +52,11 @@ Aloxaf/fzf-tab pin:24105b15714bfec37989ed5c5b6e60f572253019
 # to url-quote-magic, which would overwrite fsh's self-insert wrap
 # if fsh loaded first.
 getantidote/use-omz pin:266761d88d6e49e0f87833fa76c0ccc1467e42d7
-ohmyzsh/ohmyzsh path:lib pin:2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
-ohmyzsh/ohmyzsh path:plugins/colored-man-pages pin:2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
-ohmyzsh/ohmyzsh path:plugins/dirhistory pin:2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
-ohmyzsh/ohmyzsh path:plugins/extract pin:2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
-ohmyzsh/ohmyzsh path:plugins/fancy-ctrl-z pin:2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
+ohmyzsh/ohmyzsh path:lib pin:8e3f188f0163b652e8c899bc47aae5ba66cfce45
+ohmyzsh/ohmyzsh path:plugins/colored-man-pages pin:8e3f188f0163b652e8c899bc47aae5ba66cfce45
+ohmyzsh/ohmyzsh path:plugins/dirhistory pin:8e3f188f0163b652e8c899bc47aae5ba66cfce45
+ohmyzsh/ohmyzsh path:plugins/extract pin:8e3f188f0163b652e8c899bc47aae5ba66cfce45
+ohmyzsh/ohmyzsh path:plugins/fancy-ctrl-z pin:8e3f188f0163b652e8c899bc47aae5ba66cfce45
 # safe-paste intentionally omitted: on zsh >=5.1 it only re-binds
 # bracketed-paste-magic (already done by lib/misc.zsh above) and runs a
 # buggy `set zle_bracketed_paste` that clobbers $@ instead of setting an
