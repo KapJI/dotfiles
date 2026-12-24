@@ -146,21 +146,27 @@ profile_before=$(readlink -f "$HOME/.nix-profile" 2>/dev/null || true)
 # evaluation, or build failure aborts here (set -e) while the live
 # generation is still intact, instead of after the remove — which would
 # otherwise leave the profile without our tool bundle until the next
-# successful apply. The store path is cached, so `nix profile add` below
-# just reuses it.
-nix build --no-link "path:$HOME/.config/nix-profile#${profile_target}"
+# successful apply. The store path is cached, so the switch below just
+# reuses it.
+built=$(nix build --no-link --print-out-paths "path:$HOME/.config/nix-profile#${profile_target}")
 
-# Remove our previous entry before re-adding so a new flake content
-# actually rebuilds (otherwise Nix short-circuits as "already installed
-# at this priority" and packages.yaml additions silently drop on the
-# floor). Older nix versions named the entry by path basename
-# ("nix-profile"); newer versions name it by the flake attribute
-# ("desktop"/"default"). Try both — at most one matches.
-nix profile remove "${profile_target}" 2>/dev/null || true
-nix profile remove nix-profile          2>/dev/null || true
-
-nix profile add --priority 5 \
-    "path:$HOME/.config/nix-profile#${profile_target}"
+# Switch with `nix profile upgrade` first: one new generation, so tools never
+# drop off PATH mid-switch (remove-then-add left a few seconds without them,
+# and a running agent's test lost python3). The entry is named by the path
+# basename ("nix-profile") on current nix and by the flake attribute
+# ("desktop"/"default") on some versions; at most one name matches.
+for entry in nix-profile "${profile_target}"; do
+    nix profile upgrade "$entry" 2>/dev/null || true
+done
+# Fall back to remove-then-add when no entry was upgraded to this build: a
+# first install, or an entry whose attribute changed (is_desktop flipped).
+entries=$(nix profile list 2>/dev/null || true)
+if [[ $entries != *"$built"* ]]; then
+    nix profile remove "${profile_target}" 2>/dev/null || true
+    nix profile remove nix-profile          2>/dev/null || true
+    nix profile add --priority 5 \
+        "path:$HOME/.config/nix-profile#${profile_target}"
+fi
 
 if [ ! -x "$HOME/.nix-profile/bin/nvim" ]; then
     echo "Nix profile sync did not restore $HOME/.nix-profile/bin/nvim" >&2
