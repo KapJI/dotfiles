@@ -17,6 +17,10 @@
 # desktop + container, so headless servers stay node-free.
 - npm: agent-tty
 
+# SDK packages and emulator images are installed from Android Studio's SDK
+# Manager, which needs the user to accept the SDK licenses.
+- brew-cask: android-studio
+
 - nix: autoconf
 
 - nix: bandwhich
@@ -258,6 +262,10 @@
   snap-desktop: telegram-desktop
   winget: Telegram.TelegramDesktop
 
+# A cask, not nix: it installs into /Library/Java/JavaVirtualMachines, where
+# /usr/libexec/java_home and Gradle's toolchain detection look for JDKs.
+- brew-cask: temurin@21
+
 - nix: inetutils
 
 - brew-appstore:
@@ -358,6 +366,12 @@
   winget: WireGuard.WireGuard
 
 - winget: AntibodySoftware.WizTree
+
+# The license (`sudo xcodebuild -license accept`) and simulator runtimes are
+# manual first-run steps.
+- brew-appstore:
+    name: Xcode
+    id: 497799835
 
 - nix: yazi
 
