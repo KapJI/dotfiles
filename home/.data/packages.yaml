@@ -9,6 +9,9 @@
 - nix: _7zz
   winget: 7zip.7zip
 
+# Info-ZIP zip: component-tester's firmware check needs it.
+- nix: zip
+
 # Terminal automation CLI for AI agents: real PTY sessions with wait
 # primitives, semantic snapshots, and PNG screenshots (drives nvim/TUIs
 # without tmux send-keys + sleep guesswork). npm-only upstream (no brew
