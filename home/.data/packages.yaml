@@ -15,7 +15,7 @@
 # component-tester checks its packaged firmware with avrdude's simulated
 # programmer (`-c dryrun`).
 - nix-container: avrdude
-  brew: avrdude
+  nix-macos: avrdude
 
 # Terminal automation CLI for AI agents: real PTY sessions with wait
 # primitives, semantic snapshots, and PNG screenshots (drives nvim/TUIs

@@ -67,6 +67,9 @@ cat > "$HOME/.config/nix-profile/flake.nix" <<'NIXEOF'
 {{-   if hasKey . "nix-desktop" }}
         {{ get . "nix-desktop" }}
 {{-   end }}
+{{-   if and (hasKey . "nix-macos") (eq $.chezmoi.os "darwin") }}
+        {{ get . "nix-macos" }}
+{{-   end }}
 {{- end }}
       ];
 
