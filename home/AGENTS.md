@@ -65,6 +65,7 @@ All packages are defined in a single central manifest: `.data/packages.yaml`. Ea
 - nix: ripgrep           # Nix (macOS arm64 + Linux x86_64/aarch64; cross-platform CLI tools)
   nix-desktop: ...       # Nix, included only when is_desktop=true
   nix-server: ...        # Nix, included only when is_desktop=false (Linux server)
+  nix-container: ...     # Nix, Coder workspaces only (not real servers)
   llm-agents: omp        # numtide/llm-agents.nix flake (AI coding agents; desktops + containers only)
   brew-cask: ...         # macOS GUI apps
   brew-cask-greedy: ...  # macOS GUI app, upgraded even at `version :latest`
@@ -113,7 +114,7 @@ Install scripts in `.chezmoiscripts/` read this YAML and install packages for th
 
 #### Nix flake
 
-A flake at `~/.config/nix-profile/flake.nix` is rendered inline by `home/.chezmoiscripts/unix/run_onchange_before_03-nix-profile-sync.sh.tmpl` from the `nix:` / `nix-desktop:` / `nix-server:` / `llm-agents:` keys. It has two flake inputs:
+A flake at `~/.config/nix-profile/flake.nix` is rendered inline by `home/.chezmoiscripts/unix/run_onchange_before_03-nix-profile-sync.sh.tmpl` from the `nix:` / `nix-desktop:` / `nix-server:` / `nix-container:` / `llm-agents:` keys. It has two flake inputs:
 - `nixpkgs` (nixos-unstable channel) — most CLI tools.
 - `llm-agents` (`github:numtide/llm-agents.nix`) — AI coding agents (`claude-code`, `codex`, `omp`), rebuilt daily and published prebuilt to `cache.numtide.com`, so they track upstream far faster than nixpkgs. The `llm-agents` input deliberately omits `inputs.nixpkgs.follows`: overriding it changes every derivation hash and misses that cache, which for `omp` means a local ~16 min Rust build on every host. `unix/02-nix-substituters` adds the cache to `/etc/nix/nix.custom.conf` (root-owned, because nix ignores substituters from untrusted users).
 

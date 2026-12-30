@@ -75,6 +75,9 @@ cat > "$HOME/.config/nix-profile/flake.nix" <<'NIXEOF'
 {{-   if hasKey . "nix-server" }}
         {{ get . "nix-server" }}
 {{-   end }}
+{{-   if and (hasKey . "nix-container") (index $ "is_container" | default false) }}
+        {{ get . "nix-container" }}
+{{-   end }}
 {{- end }}
       ];
 

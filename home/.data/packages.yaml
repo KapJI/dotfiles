@@ -12,6 +12,11 @@
 # Info-ZIP zip: component-tester's firmware check needs it.
 - nix: zip
 
+# component-tester checks its packaged firmware with avrdude's simulated
+# programmer (`-c dryrun`).
+- nix-container: avrdude
+  brew: avrdude
+
 # Terminal automation CLI for AI agents: real PTY sessions with wait
 # primitives, semantic snapshots, and PNG screenshots (drives nvim/TUIs
 # without tmux send-keys + sleep guesswork). npm-only upstream (no brew
