@@ -109,6 +109,12 @@ cat > "$HOME/.config/nix-profile/flake.nix" <<'NIXEOF'
                 nativeCheckInputs = [ ];
                 env = { };
               };
+            } // nixpkgs.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+              # libftdi 1.6rc1's Python bindings fail to link on darwin, and
+              # avrdude does not use them. Drop once nixpkgs' libftdi1 builds.
+              avrdude = prev.avrdude.override {
+                libftdi1 = prev.libftdi1.override { pythonSupport = false; };
+              };
             });
         in pkgs.buildEnv {
           name = "dotfiles-profile";
